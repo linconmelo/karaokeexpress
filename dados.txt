@@ -1,0 +1,8 @@
+{
+  "estoque": {
+    "bronze": 5,
+    "prata": 3,
+    "ouro": 2
+  },
+  "locacoes": []
+}

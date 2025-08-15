@@ -1,0 +1,74 @@
+:root{
+  --bg: #0b1020;
+  --bg-soft:#0f172a;
+  --card:#0b1226;
+  --muted:#94a3b8;
+  --text:#e5e7eb;
+  --primary:#4f46e5;
+  --primary-600:#4338ca;
+  --accent:#22c55e;
+  --danger:#ef4444;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --space: clamp(10px, 1.8vw, 18px);
+  --space-lg: clamp(16px, 2.4vw, 28px);
+  --font: clamp(15px, 1.2vw, 17px);
+  --font-lg: clamp(18px, 1.6vw, 22px);
+  --font-xl: clamp(22px, 2.2vw, 28px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial;font-size:var(--font);line-height:1.45}
+a{color:var(--text)}
+a:hover{opacity:.9}
+img{max-width:100%;display:block}
+/* Layout */
+.container{width:min(1100px,100%);margin:0 auto;padding:var(--space)}
+.center{min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,var(--bg),#0a0f1f 40%, #0a0f1f)}
+.topbar{position:sticky;top:0;z-index:50;display:flex;gap:12px;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(13,18,38,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+.topbar a{color:var(--text);text-decoration:none;font-weight:600}
+.topbar nav a{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06)}
+h1{font-size:var(--font-xl);margin: 8px 0 16px 0}
+h2{font-size:var(--font-lg);margin: 0 0 14px 0}
+h3{margin: 0 0 10px 0}
+/* Card */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:var(--space-lg);box-shadow:var(--shadow)}
+.card + .card{margin-top:var(--space)}
+/* Forms */
+.stack{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:8px;font-weight:600}
+input,textarea,select{padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);color:var(--text);outline: none;transition:border .2s, box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(79,70,229,.25)}
+input[type=date]{font-size:1.15rem;min-height:52px}
+/* Buttons */
+.btn{padding:12px 16px;border:none;border-radius:12px;cursor:pointer;background:rgba(255,255,255,.08);color:var(--text);font-weight:700;transition:transform .06s ease, filter .2s, background .2s}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(180deg,var(--primary),var(--primary-600))}
+/* Feedback */
+.alert{background:rgba(239,68,68,.15);color:#fecaca;border:1px solid rgba(239,68,68,.35);padding:12px;border-radius:10px}
+.muted{color:var(--muted)}
+.info{margin-top:6px;color:#cbd5e1}
+.hidden{display:none}
+/* Plans */
+.plans{display:flex;gap:14px;flex-wrap:wrap}
+.plan{display:flex;align-items:center;gap:10px;cursor:pointer}
+.plan input{accent-color:var(--primary)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;color:#fff;font-weight:800;letter-spacing:.3px}
+.badge.bronze{background:linear-gradient(180deg,#b97333,#8a4d20)}
+.badge.prata{background:linear-gradient(180deg,#aab0bb,#7e8591);color:#0b0f19}
+.badge.ouro{background:linear-gradient(180deg,#f59e0b,#d97706)}
+/* Grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space)}
+@media (max-width: 880px){.grid2{grid-template-columns:1fr}}
+/* Tables */
+.table-wrap{overflow:auto;border:1px solid rgba(255,255,255,.08);border-radius:12px}
+.table{width:100%;border-collapse:collapse;min-width:420px}
+.table th,.table td{border-bottom:1px solid rgba(255,255,255,.08);padding:10px 12px;text-align:left}
+.table thead th{position:sticky;top:0;background:rgba(255,255,255,.04);backdrop-filter:blur(4px)}
+.small{font-size:.95rem}
+/* Page specifics */
+.auth-card{width:min(520px,94vw)}
+.steps section h2{display:flex;align-items:center;gap:8px}
+/* Animations */
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{animation:pop .25s ease both}
